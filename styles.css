@@ -1,12 +1,12 @@
-/* Palette: apricot #FCBB6D, rose #D8737F, mauve #AB6C82, violet #685D79, slate #475C7A, plus greens: forest #1F3B38, pine #2F5750, moss #6F9A7E */
-:root{--apricot:#fcbb6d;--rose:#d8737f;--mauve:#ab6c82;--violet:#685d79;--slate:#475c7a;--forest:#1f3b38;--pine:#2f5750;--moss:#6f9a7e;
---paper:#fdf4e6;--ink:#1d2f2d;--muted:#52605e;--band:#6f9a7e;--band-ink:#14231f;--head:#1f3b38;--head-ink:#fff6e8;--head-sub:#fcbb6d;--rule:#ecd9bd;--card:#fdf4e6}
-@media (prefers-color-scheme:dark){:root{--paper:#16262a;--ink:#f6ecde;--muted:#aebdbb;--band:#1f3b38;--band-ink:#9fc7ad;--head:#0f1c1f;--head-ink:#fff6e8;--head-sub:#fcbb6d;--rule:#2b4348;--card:#274741}}
+/* Palette: cream #FDF4E6, tan #D9BC93, apricot #FCBB6D, rose #D8737F, mauve #AB6C82, violet #685D79, slate #475C7A, pine #2F5750, phthalo #123524, burgundy #4F1A2B */
+:root{--cream:#fdf4e6;--tan:#d9bc93;--apricot:#fcbb6d;--rose:#d8737f;--mauve:#ab6c82;--violet:#685d79;--slate:#475c7a;--pine:#2f5750;--phthalo:#123524;--burgundy:#4f1a2b;
+--paper:var(--cream);--ink:#14281e;--muted:#4f5b55;--band:var(--tan);--band-ink:#14281e;--head:var(--phthalo);--head-ink:#fff6e8;--head-sub:var(--apricot);--rule:#e6d3b5;--card:var(--cream);--foot:var(--burgundy);--foot-ink:#f0dcc0;--frame:#fffaf3}
+@media (prefers-color-scheme:dark){:root{--paper:#0d2419;--ink:#f6ecde;--muted:#b9c4bd;--band:#123524;--band-ink:#d9bc93;--head:#08170f;--rule:#24412f;--card:#1c4533;--foot:#2e0f1a;--frame:#123524}}
 *{box-sizing:border-box}
 body{margin:0;background:var(--paper);color:var(--ink);font:1.1rem/1.6 Georgia,"Iowan Old Style",serif}
 .wrap{max-width:62rem;margin:0 auto;padding:0 1.25rem}
 .hero{background:var(--head);box-shadow:0 0 0 100vmax var(--head);clip-path:inset(0 -100vmax);padding:3rem 0 2.5rem}
-.strip{height:8px;background:linear-gradient(90deg,var(--apricot),var(--rose),var(--mauve),var(--violet),var(--slate),var(--pine))}
+.strip{height:8px;background:linear-gradient(90deg,var(--apricot),var(--rose),var(--mauve),var(--violet),var(--slate),var(--pine),var(--phthalo))}
 .hero a{color:var(--head-ink);text-decoration-color:var(--apricot)}
 h1{font:700 clamp(2rem,5vw,3rem)/1.1 system-ui,sans-serif;letter-spacing:-.02em;margin:0 0 .6rem;color:var(--head-ink)}
 h2{font:700 1.4rem/1.2 system-ui,sans-serif;margin:0 0 .9rem}
@@ -21,12 +21,22 @@ a{color:var(--ink);text-decoration-color:var(--rose);text-underline-offset:3px}
 .grid li:nth-child(4n) .card{border-color:var(--slate)}
 .card{display:block;height:100%;padding:1.1rem 1.2rem;background:var(--card);color:var(--ink);border-radius:10px;border-top:6px solid var(--apricot);text-decoration:none}
 .card:hover{transform:translateY(-3px)}
-.card:focus-visible,a:focus-visible{outline:3px solid var(--rose);outline-offset:3px}
+.card:focus-visible,a:focus-visible,button:focus-visible{outline:3px solid var(--rose);outline-offset:3px}
 .card strong{font:600 1.1rem system-ui,sans-serif;display:block}
 .card span{color:var(--muted);font-size:.95rem}
 .empty{margin:1.2rem 0 0}
 code{font-size:.9em;background:var(--rule);padding:.1em .35em;border-radius:4px}
-footer{padding:1rem 0 3rem;color:var(--muted);font-size:.9rem;border-top:1px solid var(--rule);margin-top:3rem}
+footer{background:var(--foot);box-shadow:0 0 0 100vmax var(--foot);clip-path:inset(0 -100vmax);color:var(--foot-ink);padding:1.6rem 0 2rem;font-size:.9rem;margin-top:3rem}
+footer a{color:var(--foot-ink);text-decoration-color:var(--apricot)}
 nav.back{padding-bottom:1rem;font:.95rem system-ui,sans-serif}
 main{padding-top:2rem}
+.split{display:grid;gap:2rem;align-items:start}
+@media(min-width:860px){.split{grid-template-columns:minmax(0,1fr) minmax(0,26rem)}}
+.split h2{margin-top:1.6rem}.split h2:first-child{margin-top:0}
+.notes{margin:0;padding-left:1.2rem}.notes li{margin:.3rem 0}
+.banner{position:relative;width:100%;max-width:26rem;margin:0 auto;aspect-ratio:9/19;min-height:560px;border-radius:14px;overflow:hidden;background:var(--frame);border:1px solid var(--rule)}
+.banner iframe{width:100%;height:100%;border:0;display:block}
+.btns{display:flex;gap:.6rem;flex-wrap:wrap;margin-top:1rem;justify-content:center}
+button{font:600 .95rem system-ui,sans-serif;color:var(--ink);background:var(--card);border:1.5px solid var(--slate);border-radius:24px;padding:.6rem 1.1rem;min-height:44px;cursor:pointer}
+button:hover{border-color:var(--rose)}
 @media (prefers-reduced-motion:no-preference){.card{transition:transform .15s}}

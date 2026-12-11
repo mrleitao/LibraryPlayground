@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>The infinite library | Library Playground</title>
+<meta name="description" content="An animated walk down an endless library aisle. A test page.">
+<link rel="stylesheet" href="../../styles.css">
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <nav class="back"><a href="../../">Library Playground</a></nav>
+    <h1>The infinite library</h1>
+    <p class="lede">An endless aisle of shelves that you keep walking down. This is the first page I am using to test the playground.</p>
+  </div>
+</header>
+<div class="strip" aria-hidden="true"></div>
+<div class="wrap">
+  <main class="split">
+    <div>
+      <h2>What you are looking at</h2>
+      <p>A drawn library aisle moves toward you. Distant shelves grow, pass the edges of the frame, and are replaced by new ones behind them, so the aisle never ends. Books, shelf lips, and ceiling lights all move in the same perspective.</p>
+      <h2>How it is made</h2>
+      <ul class="notes">
+        <li>One self-contained file of SVG and a small script. No images, fonts, or outside libraries.</li>
+        <li>Ten shelf bays stay in the scene at a time, so it uses a fixed amount of memory.</li>
+        <li>It follows your light or dark setting, and starts paused if you have asked your device to reduce motion.</li>
+        <li>On phones it draws about 30 frames a second to save battery.</li>
+      </ul>
+      <h2>Status</h2>
+      <p>A first version. I have not yet checked how it performs on a range of devices, and the books do not yet slide on and off the shelves.</p>
+    </div>
+    <div>
+      <div class="banner">
+        <iframe id="library" src="infinite-library.html?embed=1&amp;theme=auto" title="An animated, endless library aisle" loading="lazy"></iframe>
+      </div>
+      <div class="btns">
+        <button type="button" id="pause" aria-pressed="false">Pause animation</button>
+        <button type="button" id="restart">Restart</button>
+      </div>
+    </div>
+  </main>
+</div>
+<footer>
+  <div class="wrap">Library Playground. Draft pages, not linked from my main website.</div>
+</footer>
+<script>
+(function(){
+  var f=document.getElementById('library'),p=document.getElementById('pause'),r=document.getElementById('restart');
+  function api(){try{return f.contentWindow.InfiniteLibrary}catch(e){return null}}
+  function sync(){var a=api();if(!a||!a.getState)return;var s=a.getState().paused;p.textContent=s?'Resume animation':'Pause animation';p.setAttribute('aria-pressed',String(s))}
+  f.addEventListener('load',function(){setTimeout(sync,300)});
+  p.addEventListener('click',function(){var a=api();if(!a)return;a.getState().paused?a.resume():a.pause();sync()});
+  r.addEventListener('click',function(){var a=api();if(!a)return;a.restart();sync()});
+})();
+</script>
+</body>
+</html>
