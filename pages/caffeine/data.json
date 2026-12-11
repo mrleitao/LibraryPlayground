@@ -1,0 +1,48 @@
+{
+  "limits": [
+    {"id":"fda","label":"400 mg, FDA figure for most healthy adults","mg":400,"url":"https://www.fda.gov/consumers/consumer-updates/spilling-beans-how-much-caffeine-too-much","src":"FDA"},
+    {"id":"preg","label":"200 mg, sometimes advised in pregnancy (ask your doctor)","mg":200,"url":"https://www.mayoclinic.org/healthy-lifestyle/pregnancy-week-by-week/in-depth/pregnancy-nutrition/art-20043844","src":"Mayo Clinic"}
+  ],
+  "drinks": [
+    {"id":"m-black","name":"Black tea, brewed","cat":"tea","brand":"Typical","serving":"8 fl oz","oz":8,"caf":48,"src":{"label":"Mayo Clinic","url":"https://www.mayoclinic.org/healthy-lifestyle/nutrition-and-healthy-eating/in-depth/caffeine/art-20049372"}},
+    {"id":"m-black-decaf","name":"Black tea, brewed, decaf","cat":"tea","brand":"Typical","serving":"8 fl oz","oz":8,"caf":2,"src":{"label":"Mayo Clinic","url":"https://www.mayoclinic.org/healthy-lifestyle/nutrition-and-healthy-eating/in-depth/caffeine/art-20049372"}},
+    {"id":"m-green","name":"Green tea, brewed","cat":"tea","brand":"Typical","serving":"8 fl oz","oz":8,"caf":29,"src":{"label":"Mayo Clinic","url":"https://www.mayoclinic.org/healthy-lifestyle/nutrition-and-healthy-eating/in-depth/caffeine/art-20049372"}},
+    {"id":"sb-iced-black","name":"Iced black tea","cat":"tea","brand":"Starbucks","serving":"Grande, 16 fl oz","oz":16,"caf":25,"cafHigh":30,"kcal":0,"sugar":0,"fat":0,"protein":0,"src":{"label":"Starbucks","url":"https://www.starbucks.com/menu/product/457/iced/nutrition"}},
+    {"id":"sb-iced-black-lem","name":"Iced black tea lemonade","cat":"tea","brand":"Starbucks","serving":"Grande, 16 fl oz","oz":16,"caf":25,"cafHigh":30,"kcal":50,"sugar":11,"fat":0,"protein":0,"src":{"label":"Starbucks","url":"https://www.starbucks.com/menu/product/458/iced/nutrition"}},
+    {"id":"sb-matcha","name":"Matcha latte","cat":"tea","brand":"Starbucks","serving":"Grande, 16 fl oz","oz":16,"caf":65,"kcal":220,"sugar":29,"fat":6,"protein":11,"src":{"label":"Starbucks","url":"https://www.starbucks.com/menu/product/468/hot/nutrition"}},
+    {"id":"sb-chai","name":"Chai latte, hot","cat":"tea","brand":"Starbucks","serving":"Grande, 16 fl oz","oz":16,"caf":55,"kcal":200,"sugar":31,"fat":4.5,"protein":7,"src":{"label":"Starbucks","url":"https://www.starbucks.com/menu/product/466/hot/nutrition"}},
+    {"id":"sb-chai-iced","name":"Chai latte, iced","cat":"tea","brand":"Starbucks","serving":"Grande, 16 fl oz","oz":16,"caf":60,"kcal":190,"sugar":31,"fat":3.5,"protein":6,"src":{"label":"Starbucks","url":"https://www.starbucks.com/menu/product/466/iced/nutrition"}},
+    {"id":"m-coffee","name":"Coffee, brewed","cat":"coffee","brand":"Typical","serving":"8 fl oz","oz":8,"caf":96,"src":{"label":"Mayo Clinic","url":"https://www.mayoclinic.org/healthy-lifestyle/nutrition-and-healthy-eating/in-depth/caffeine/art-20049372"}},
+    {"id":"m-coffee-decaf","name":"Coffee, brewed, decaf","cat":"coffee","brand":"Typical","serving":"8 fl oz","oz":8,"caf":1,"src":{"label":"Mayo Clinic","url":"https://www.mayoclinic.org/healthy-lifestyle/nutrition-and-healthy-eating/in-depth/caffeine/art-20049372"}},
+    {"id":"sb-pike","name":"Pike Place Roast","cat":"coffee","brand":"Starbucks","serving":"Grande, 16 fl oz","oz":16,"caf":315,"cafHigh":390,"kcal":5,"sugar":0,"fat":0,"protein":1,"src":{"label":"Starbucks","url":"https://www.starbucks.com/menu/product/480/hot/nutrition"}},
+    {"id":"sb-iced-coffee","name":"Iced coffee","cat":"coffee","brand":"Starbucks","serving":"Grande, 16 fl oz","oz":16,"caf":185,"kcal":5,"sugar":0,"fat":0,"protein":0,"src":{"label":"Starbucks","url":"https://www.starbucks.com/menu/product/2123863/iced/nutrition"}},
+    {"id":"sb-cold-brew","name":"Cold brew","cat":"coffee","brand":"Starbucks","serving":"Grande, 16 fl oz","oz":16,"caf":205,"kcal":5,"sugar":0,"fat":0,"protein":0,"src":{"label":"Starbucks","url":"https://www.starbucks.com/menu/product/2121255/iced/nutrition"}},
+    {"id":"m-energy","name":"Energy drink, typical","cat":"energy","brand":"Typical","serving":"8 fl oz","oz":8,"caf":79,"src":{"label":"Mayo Clinic","url":"https://www.mayoclinic.org/healthy-lifestyle/nutrition-and-healthy-eating/in-depth/caffeine/art-20049372"}},
+    {"id":"rb","name":"Red Bull Energy Drink","cat":"energy","brand":"Red Bull","serving":"8.4 fl oz can","oz":8.4,"caf":80,"sugar":27,"src":{"label":"Red Bull","url":"https://energydrink-us.redbull.com/en/caffeine-red-bull?medium=tsa"}},
+    {"id":"mon-og","name":"Monster Energy Original","cat":"energy","brand":"Monster","serving":"16 fl oz can","oz":16,"caf":160,"kcal":230,"src":{"label":"Monster","url":"https://www.monsterenergy.com/en-us/energy-drinks/monster-energy/original-green/"}},
+    {"id":"mon-zero","name":"Monster Energy Zero Sugar","cat":"energy","brand":"Monster","serving":"16 fl oz can","oz":16,"caf":160,"kcal":10,"sugar":0,"src":{"label":"Monster","url":"https://www.monsterenergy.com/en-us/energy-drinks/monster-energy/zero-sugar/"}},
+    {"id":"cel","name":"Celsius energy drink","cat":"energy","brand":"Celsius","serving":"12 fl oz can","oz":12,"caf":200,"sugar":0,"src":{"label":"Celsius","url":"https://www.celsius.com/essential-facts/"},"src2":{"label":"Celsius, zero sugar","url":"https://www.celsius.com/how-to-read-an-energy-drink-label-ingredients/"}}
+  ],
+  "bases": [
+    {"id":"black","name":"Black tea","cafPer8":48,"kcalPer8":0,"src":{"label":"Mayo Clinic, 48 mg per 8 fl oz","url":"https://www.mayoclinic.org/healthy-lifestyle/nutrition-and-healthy-eating/in-depth/caffeine/art-20049372"},"kcalSrc":{"label":"Starbucks Iced Black Tea, 0 calories","url":"https://www.starbucks.com/menu/product/457/iced/nutrition"}},
+    {"id":"green","name":"Green tea","cafPer8":29,"kcalPer8":0,"src":{"label":"Mayo Clinic, 29 mg per 8 fl oz","url":"https://www.mayoclinic.org/healthy-lifestyle/nutrition-and-healthy-eating/in-depth/caffeine/art-20049372"},"kcalSrc":{"label":"Starbucks Iced Black Tea, 0 calories","url":"https://www.starbucks.com/menu/product/457/iced/nutrition"}},
+    {"id":"decaf-tea","name":"Decaf black tea","cafPer8":2,"kcalPer8":0,"src":{"label":"Mayo Clinic, 2 mg per 8 fl oz","url":"https://www.mayoclinic.org/healthy-lifestyle/nutrition-and-healthy-eating/in-depth/caffeine/art-20049372"},"kcalSrc":{"label":"Starbucks Iced Black Tea, 0 calories","url":"https://www.starbucks.com/menu/product/457/iced/nutrition"}},
+    {"id":"coffee","name":"Brewed coffee","cafPer8":96,"kcalPer8":2.5,"src":{"label":"Mayo Clinic, 96 mg per 8 fl oz","url":"https://www.mayoclinic.org/healthy-lifestyle/nutrition-and-healthy-eating/in-depth/caffeine/art-20049372"},"kcalSrc":{"label":"Starbucks Pike Place, 5 calories per 16 fl oz","url":"https://www.starbucks.com/menu/product/480/hot/nutrition"}},
+    {"id":"decaf-coffee","name":"Decaf brewed coffee","cafPer8":1,"kcalPer8":2.5,"src":{"label":"Mayo Clinic, 1 mg per 8 fl oz","url":"https://www.mayoclinic.org/healthy-lifestyle/nutrition-and-healthy-eating/in-depth/caffeine/art-20049372"},"kcalSrc":{"label":"Starbucks Pike Place, 5 calories per 16 fl oz","url":"https://www.starbucks.com/menu/product/480/hot/nutrition"}},
+    {"id":"cold-brew","name":"Cold brew coffee","cafPer8":102.5,"kcalPer8":2.5,"src":{"label":"Starbucks Cold Brew, 205 mg per 16 fl oz","url":"https://www.starbucks.com/menu/product/2121255/iced/nutrition"},"kcalSrc":{"label":"Starbucks Cold Brew, 5 calories per 16 fl oz","url":"https://www.starbucks.com/menu/product/2121255/iced/nutrition"}}
+  ],
+  "milks": [
+    {"id":"none","name":"No milk"},
+    {"id":"whole","name":"Whole milk","kcalCup":146.4,"fatCup":7.93,"sugarCup":12.83,"proteinCup":7.86,"src":{"label":"USDA data via UH Hospitals, 1 cup","url":"https://www.uhhospitals.org/health-information/health-and-wellness-library/nutrition-facts/article/nutritionfacts-v1/milk-whole-325-milkfat-1-cup"}},
+    {"id":"2pct","name":"2% milk","kcalCup":122,"fatCup":null,"sugarCup":12,"proteinCup":8,"src":{"label":"GoodRx, 1 cup (about 8 g protein and 12 g sugar for any cow's milk)","url":"https://www.goodrx.com/well-being/diet-nutrition/meaning-of-milk-percentages"}},
+    {"id":"skim","name":"Skim milk","kcalCup":85,"fatCup":null,"sugarCup":12,"proteinCup":8,"src":{"label":"GoodRx, 1 cup (about 8 g protein and 12 g sugar for any cow's milk)","url":"https://www.goodrx.com/well-being/diet-nutrition/meaning-of-milk-percentages"}},
+    {"id":"oat","name":"Oat milk","kcalCup":120,"fatCup":5,"sugarCup":null,"proteinCup":3,"src":{"label":"GoodRx, 1 cup","url":"https://www.goodrx.com/well-being/diet-nutrition/meaning-of-milk-percentages"}},
+    {"id":"soy","name":"Soy milk","kcalCup":105,"fatCup":3.6,"sugarCup":null,"proteinCup":6.3,"src":{"label":"GoodRx, 1 cup","url":"https://www.goodrx.com/well-being/diet-nutrition/meaning-of-milk-percentages"}},
+    {"id":"almond","name":"Almond milk","kcalCup":39,"fatCup":2.52,"sugarCup":null,"proteinCup":1,"src":{"label":"GoodRx, 1 cup","url":"https://www.goodrx.com/well-being/diet-nutrition/meaning-of-milk-percentages"}}
+  ],
+  "sweeteners": [
+    {"id":"sugar","name":"Sugar","unit":"teaspoon","kcal":16,"sugar":4.2,"src":{"label":"USDA FoodData Central values via NutriScan, 1 teaspoon","url":"https://nutriscan.app/blog/posts/added-sugar-vs-total-sugar-calories-daily-limits-03d723ae40"}},
+    {"id":"honey","name":"Honey","unit":"teaspoon","kcal":21,"sugar":5.7,"src":{"label":"USDA values via Livestrong, 1 teaspoon","url":"https://www.livestrong.com/article/316246-calories-in-honey-vs-sugar/"}},
+    {"id":"syrup","name":"Flavored syrup","unit":"pump","kcal":20,"sugar":5,"src":{"label":"Starbucks syrup per pump, via FatSecret","url":"https://android.fatsecret.com/calories-nutrition/starbucks/classic-syrup"}}
+  ]
+}

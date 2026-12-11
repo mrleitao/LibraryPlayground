@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Caffeine explorer and drink mixer | Library Playground</title>
+<meta name="description" content="Compare caffeine in teas, coffees, and energy drinks, then mix your own drink to see its nutrition and your share of a daily limit.">
+<link rel="stylesheet" href="../../styles.css">
+<style>
+.tools{display:grid;gap:1rem 2rem;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));margin-top:1.4rem;align-items:end}
+label,.lbl{display:block;font-family:var(--display);font-weight:600;font-size:.95rem;margin-bottom:.3rem}
+select,input[type=number]{font:inherit;font-size:1rem;color:var(--ink);background:var(--card);border:2px solid var(--ink);border-radius:8px;padding:.5rem .6rem;width:100%;min-height:44px}
+input[type=range]{width:100%;accent-color:var(--pine)}
+.chips{display:flex;flex-wrap:wrap;gap:.5rem}
+.chip{font-family:var(--display);font-weight:600;font-size:.95rem;padding:.45rem .9rem;border-radius:999px;border:2px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer;min-height:40px}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+.rows{list-style:none;margin:1.2rem 0 0;padding:0}
+.row{display:grid;grid-template-columns:minmax(0,15rem) minmax(0,1fr);gap:.2rem 1.2rem;align-items:center;padding:.8rem 0;border-top:1px solid var(--rule)}
+.row:last-child{border-bottom:1px solid var(--rule)}
+.row .nm{font-family:var(--display);font-weight:650;line-height:1.25}
+.row .meta{font-size:.88rem;color:var(--muted);line-height:1.35}
+.track{position:relative;height:1.5rem;background:color-mix(in srgb,var(--ink) 10%,transparent);border-radius:6px;overflow:hidden}
+.fill{position:absolute;inset:0 auto 0 0;background:var(--c);border-radius:6px 4px 4px 6px}
+.ghost{position:absolute;top:0;bottom:0;background:repeating-linear-gradient(135deg,var(--c) 0 4px,transparent 4px 8px);opacity:.55}
+.val{font-family:var(--display);font-weight:650;margin-top:.25rem;font-variant-numeric:tabular-nums}
+.val small{font-weight:500;color:var(--muted);font-size:.88rem}
+.cat-tea{--c:var(--tea)}.cat-coffee{--c:var(--coffee)}.cat-energy{--c:var(--energy)}
+:root{--tea:#2f5750;--coffee:#4f1a2b;--energy:#685d79}
+@media (prefers-color-scheme:dark){:root{--tea:#8fc0a5;--coffee:#fcbb6d;--energy:#d8737f}}
+.swatch{display:inline-block;width:.8rem;height:.8rem;border-radius:3px;background:var(--c);margin-right:.35rem;vertical-align:-.05rem}
+.legend{display:flex;gap:1rem;flex-wrap:wrap;font-size:.9rem;color:var(--muted);margin:.8rem 0 0}
+.tbl{width:100%;border-collapse:collapse;font-size:.95rem;margin-top:1.2rem}
+.tbl th,.tbl td{text-align:left;padding:.5rem .6rem .5rem 0;border-bottom:1px solid var(--rule);vertical-align:top}
+.tbl thead th{font-family:var(--display);font-size:.85rem;color:var(--muted)}
+.tbl td.n{font-variant-numeric:tabular-nums}
+.scroll{overflow-x:auto}
+.mixer{display:grid;gap:1.5rem 2.5rem;margin-top:1.4rem}
+@media(min-width:900px){.mixer{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:start}}
+.ctl{margin-bottom:1.1rem}
+.ctl output{font-family:var(--display);font-weight:600;margin-left:.4rem}
+.panel{background:var(--card);border:2px solid var(--ink);border-radius:10px;padding:1rem 1.2rem}
+.panel h3{font-size:1.5rem;border-bottom:8px solid var(--ink);padding-bottom:.3rem;margin-bottom:.5rem}
+.panel .big{display:flex;justify-content:space-between;align-items:baseline;border-bottom:4px solid var(--ink);padding:.4rem 0;font-family:var(--display);font-weight:700}
+.panel .big span:last-child{font-size:2rem;font-variant-numeric:tabular-nums}
+.panel dl{margin:0}
+.panel .ln{display:flex;justify-content:space-between;padding:.3rem 0;border-bottom:1px solid var(--rule);font-family:var(--display);font-variant-numeric:tabular-nums}
+.meter{margin:1rem 0 .3rem}
+.meter .track{height:2rem}
+.meter .fill{background:var(--tea)}
+.meter.warn .fill{background:var(--energy)}
+.meter.over .fill{background:var(--coffee)}
+.say{font-family:var(--display);margin:.6rem 0 0}
+.fine{font-size:.9rem;color:var(--muted);max-width:68ch}
+.srcs{padding-left:1.1rem}.srcs li{margin:.3rem 0}
+.btnrow{display:flex;gap:.6rem;flex-wrap:wrap}
+@media(max-width:640px){.row{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="stripe" aria-hidden="true"></div>
+  <div class="wrap bar">
+    <a class="mark" href="../../">Library Playground</a>
+    <nav aria-label="Main"><ul><li><a href="../../">Home</a></li><li><a href="../library/">The infinite library</a></li><li><a href="./" aria-current="page">Caffeine</a></li></ul></nav>
+  </div>
+</header>
+<main id="main">
+<div class="wrap">
+  <div class="page-head">
+    <p class="kicker">Data</p>
+    <h1>How much caffeine is in your drink?</h1>
+    <p class="lede">Teas, coffees, and energy drinks side by side. Every number links to the page it came from. At the end you can mix your own drink and see what it adds to your day.</p>
+  </div>
+  <div class="tools">
+    <div>
+      <label for="limit">Daily caffeine limit to compare against</label>
+      <select id="limit"></select>
+    </div>
+    <p class="fine" id="limitnote"></p>
+  </div>
+</div>
+
+<section class="band" aria-labelledby="ex-h">
+  <div class="wrap">
+    <h2 id="ex-h">Compare drinks</h2>
+    <p class="band-sub">Bars show caffeine per serving against your daily limit. Striped bars mean the source lists a range.</p>
+    <div class="tools">
+      <div style="grid-column:1/-1"><span class="lbl" id="catlbl">Show</span>
+        <div class="chips" role="group" aria-labelledby="catlbl" id="cats"></div></div>
+      <div><label for="sort">Sort by</label>
+        <select id="sort"><option value="caf">Most caffeine first</option><option value="cafLow">Least caffeine first</option><option value="name">Name</option></select></div>
+      <div><label for="basis">Measure</label>
+        <select id="basis"><option value="serving">Per serving as listed</option><option value="per8">Per 8 fl oz, to compare fairly</option></select></div>
+    </div>
+    <div class="btnrow" style="margin-top:1rem"><button class="chip" id="view" aria-pressed="false">View as a table</button></div>
+    <ul class="rows" id="list"></ul>
+    <div class="scroll" id="tablewrap" hidden></div>
+    <p class="legend"><span class="cat-tea"><i class="swatch"></i>Tea</span><span class="cat-coffee"><i class="swatch"></i>Coffee</span><span class="cat-energy"><i class="swatch"></i>Energy drink</span></p>
+  </div>
+</section>
+
+<div class="wrap">
+  <section class="section" aria-labelledby="mx-h">
+    <h2 id="mx-h">Mix your own drink</h2>
+    <p class="lede">Pick a base, a size, and what goes in. Caffeine comes from the base only, in proportion to how much of the cup is brewed drink.</p>
+    <div class="mixer">
+      <div>
+        <div class="ctl"><label for="base">Base</label><select id="base"></select></div>
+        <div class="ctl"><label for="size">Cup size <output id="sizeo"></output></label><input id="size" type="range" min="6" max="32" step="2" value="16"></div>
+        <div class="ctl"><label for="milk">Milk</label><select id="milk"></select></div>
+        <div class="ctl"><label for="milkoz">Milk amount <output id="milkozo"></output></label><input id="milkoz" type="range" min="0" max="16" step="1" value="0"></div>
+        <div class="ctl"><label for="sugar">Sugar, teaspoons <output id="sugaro"></output></label><input id="sugar" type="range" min="0" max="8" step="1" value="0"></div>
+        <div class="ctl"><label for="honey">Honey, teaspoons <output id="honeyo"></output></label><input id="honey" type="range" min="0" max="8" step="1" value="0"></div>
+        <div class="ctl"><label for="syrup">Flavored syrup, pumps <output id="syrupo"></output></label><input id="syrup" type="range" min="0" max="8" step="1" value="0"></div>
+        <div class="ctl"><label for="had">Caffeine you have already had today, in mg</label><input id="had" type="number" min="0" max="2000" step="5" value="0" inputmode="numeric"></div>
+      </div>
+      <div aria-live="polite">
+        <div class="panel" id="panel"></div>
+        <div class="meter" id="meter"><div class="track" role="img" id="meterbar"><div class="fill" id="meterfill"></div></div></div>
+        <p class="say" id="say"></p>
+        <p class="fine" id="mixnote"></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="src-h">
+    <h2 id="src-h">Sources and caveats</h2>
+    <ul class="srcs" id="srcs"></ul>
+    <p class="fine">Caffeine varies with the leaf or bean, how long it steeps or brews, and the brand. Starbucks marks its caffeine figures as approximate. The mixer scales caffeine in proportion to brewed volume, which is a simplification. Calories for plain tea and coffee are taken as 0 and 2.5 per 8 fl oz from the Starbucks listings. This page is for information, not medical advice. People differ a lot in how they react to caffeine, so talk with your doctor if you are pregnant, take medication, or have a heart condition.</p>
+  </section>
+</div>
+</main>
+<footer class="site-footer"><div class="wrap"><p>Library Playground. Draft pages and experiments, not linked from my main website. <a href="https://github.com/mrleitao/LibraryPlayground">Source</a>.</p></div></footer>
+<noscript><div class="wrap"><p>This page needs JavaScript to load its data.</p></div></noscript>
+<script>
+(function(){
+var D, $=function(i){return document.getElementById(i)};
+var state={cat:'all',sort:'caf',basis:'serving',table:false,limit:400};
+var CATS=[['all','All'],['tea','Tea'],['coffee','Coffee'],['energy','Energy drinks']];
+function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+function a(label,url){var l=el('a',null,label);l.href=url;l.rel='noopener';return l}
+function fmt(n,d){return n==null?'—':(Math.round(n*(d?10:1))/(d?10:1)).toString()}
+function scaleVal(d){return state.basis==='per8'?8/d.oz:1}
+function loadLimit(){var l=D.limits.find(function(x){return x.id===$('limit').value});state.limit=l.mg;var n=$('limitnote');n.textContent='';n.append('Source: ',a(l.src,l.url),'.');renderList();renderMix()}
+function sorted(){var r=D.drinks.filter(function(d){return state.cat==='all'||d.cat===state.cat});
+ var s=scaleVal;
+ if(state.sort==='caf')r.sort(function(x,y){return y.caf*s(y)-x.caf*s(x)});
+ else if(state.sort==='cafLow')r.sort(function(x,y){return x.caf*s(x)-y.caf*s(y)});
+ else r.sort(function(x,y){return x.name.localeCompare(y.name)});return r}
+function label(d){return (d.brand==='Typical'||d.name.indexOf(d.brand)===0)?d.name:d.brand+' '+d.name}
+function nut(d){var p=[];if(d.kcal!=null)p.push(d.kcal+' kcal');if(d.sugar!=null)p.push(d.sugar+' g sugar');return p.join(', ')}
+function srcLinks(d){var f=document.createDocumentFragment();f.append(a(d.src.label,d.src.url));if(d.src2){f.append(', ',a(d.src2.label,d.src2.url))}return f}
+function renderList(){
+ var rows=sorted(),ul=$('list'),tw=$('tablewrap');ul.textContent='';tw.textContent='';
+ var per8=state.basis==='per8',mx=per8?Math.max.apply(null,rows.map(function(d){return (d.cafHigh||d.caf)*8/d.oz})):state.limit;
+ if(state.table){ul.hidden=true;tw.hidden=false;
+  var t=el('table','tbl'),cap=el('caption','visually-hidden','Caffeine and nutrition by drink');t.append(cap);
+  var h=el('thead'),hr=el('tr');['Drink','Type','Serving','Caffeine (mg)','Per 8 fl oz (mg)','Calories','Sugar (g)','Source'].forEach(function(x){hr.append(el('th',null,x))});h.append(hr);t.append(h);
+  var b=el('tbody');rows.forEach(function(d){var r=el('tr');
+   var cf=d.cafHigh?d.caf+'–'+d.cafHigh:String(d.caf);var p8=d.cafHigh?fmt(d.caf*8/d.oz)+'–'+fmt(d.cafHigh*8/d.oz):fmt(d.caf*8/d.oz);
+   [label(d),d.cat,d.serving,cf,p8,fmt(d.kcal),fmt(d.sugar)].forEach(function(x,i){r.append(el('td',i>=3?'n':null,x))});
+   var s=el('td');s.append(srcLinks(d));r.append(s);b.append(r)});t.append(b);tw.append(t);return}
+ ul.hidden=false;tw.hidden=true;
+ rows.forEach(function(d){var k=scaleVal(d),lo=d.caf*k,hi=d.cafHigh?d.cafHigh*k:null;
+  var li=el('li','row cat-'+d.cat),left=el('div');
+  left.append(el('div','nm',label(d)));
+  var m=el('div','meta');m.append(d.serving+' · '+(d.cat==='energy'?'energy drink':d.cat)+' · '+nut(d)+' · ');m.append(srcLinks(d));left.append(m);
+  var right=el('div'),tr=el('div','track'),f=el('div','fill');f.style.width=Math.min(100,lo/mx*100)+'%';tr.append(f);
+  if(hi){var g=el('div','ghost');g.style.left=Math.min(100,lo/mx*100)+'%';g.style.width=Math.max(0,Math.min(100,hi/mx*100)-Math.min(100,lo/mx*100))+'%';tr.append(g)}
+  var v=el('div','val');v.append(fmt(lo)+(hi?'–'+fmt(hi):'')+' mg');
+  if(!per8){var pc=el('small',null,'  ·  '+Math.round(lo/state.limit*100)+(hi?'–'+Math.round(hi/state.limit*100):'')+'% of your limit');v.append(pc)}else{v.append(el('small',null,'  ·  per 8 fl oz'))}
+  right.append(tr,v);li.append(left,right);ul.append(li)})
+}
+function mix(){
+ var base=D.bases.find(function(b){return b.id===$('base').value}),size=+$('size').value,milk=D.milks.find(function(m){return m.id===$('milk').value});
+ var moz=milk.id==='none'?0:Math.min(+$('milkoz').value,size),brew=size-moz;
+ var sug=+$('sugar').value,hon=+$('honey').value,syr=+$('syrup').value;
+ var caf=base.cafPer8*brew/8,kcal=base.kcalPer8*brew/8,fat=0,sugar=0,prot=0,unk={fat:false,sugar:false,protein:false};
+ if(milk.id!=='none'){var c=moz/8;kcal+=milk.kcalCup*c;
+  [['fat','fatCup'],['sugar','sugarCup'],['protein','proteinCup']].forEach(function(p){if(milk[p[1]]==null)unk[p[0]]=true;else{if(p[0]==='fat')fat+=milk[p[1]]*c;if(p[0]==='sugar')sugar+=milk[p[1]]*c;if(p[0]==='protein')prot+=milk[p[1]]*c}})}
+ var S=D.sweeteners;kcal+=S[0].kcal*sug+S[1].kcal*hon+S[2].kcal*syr;sugar+=S[0].sugar*sug+S[1].sugar*hon+S[2].sugar*syr;
+ return {base:base,size:size,milk:milk,moz:moz,brew:brew,caf:caf,kcal:kcal,fat:fat,sugar:sugar,prot:prot,unk:unk,sug:sug,hon:hon,syr:syr}
+}
+function renderMix(){
+ var m=mix(),had=+$('had').value||0;
+ $('sizeo').textContent=m.size+' fl oz';$('milkozo').textContent=($('milk').value==='none'?'—':m.moz+' fl oz');$('milkoz').disabled=$('milk').value==='none';$('milkoz').max=m.size;
+ $('sugaro').textContent=m.sug;$('honeyo').textContent=m.hon;$('syrupo').textContent=m.syr;
+ var p=$('panel');p.textContent='';p.append(el('h3',null,'Your drink'));
+ var cf=el('div','big');cf.append(el('span',null,'Caffeine'),el('span',null,Math.round(m.caf)+' mg'));p.append(cf);
+ var kc=el('div','big');kc.append(el('span',null,'Calories'),el('span',null,String(Math.round(m.kcal))));p.append(kc);
+ [['Total fat','fat',m.fat,'g'],['Sugars','sugar',m.sugar,'g'],['Protein','protein',m.prot,'g']].forEach(function(r){var ln=el('div','ln');var known=!m.unk[r[1]];ln.append(el('span',null,r[0]),el('span',null,known?fmt(r[2],1)+' '+r[3]:'not listed'));p.append(ln)});
+ var d=el('p','fine','Per '+m.size+' fl oz cup. '+m.brew+' fl oz '+m.base.name.toLowerCase()+(m.moz?', '+m.moz+' fl oz '+m.milk.name.toLowerCase():'')+'.');d.style.margin='.6rem 0 0';p.append(d);
+ var total=had+m.caf,pct=total/state.limit*100,mt=$('meter');mt.className='meter'+(pct>100?' over':pct>=75?' warn':'');
+ $('meterfill').style.width=Math.min(100,pct)+'%';$('meterbar').setAttribute('aria-label',Math.round(total)+' of '+state.limit+' milligrams');
+ var left=state.limit-total,msg;
+ if(left<0)msg='With this drink you would be at '+Math.round(total)+' mg, which is '+Math.round(-left)+' mg over your '+state.limit+' mg limit.';
+ else msg='This drink is '+Math.round(m.caf/state.limit*100)+'% of your '+state.limit+' mg limit. Your day would be at '+Math.round(total)+' mg, with '+Math.round(left)+' mg to spare'+(m.caf>=1?(Math.floor(left/m.caf)>=1?', or room for about '+Math.floor(left/m.caf)+' more drink'+(Math.floor(left/m.caf)>1?'s':'')+' like this one':', which is less than another drink like this one'):'')+'.';
+ $('say').textContent=msg;
+ var cups=m.caf/96*8/8;var eq=m.caf>=1?'That is about '+(m.caf/96).toFixed(1)+' cups of 8 fl oz brewed coffee (96 mg, Mayo Clinic).':'';
+ var note=$('mixnote');note.textContent='';note.append(eq+' Sources: ');
+ var used=[m.base.src,m.base.kcalSrc];if(m.milk.src)used.push(m.milk.src);if(m.sug)used.push(D.sweeteners[0].src);if(m.hon)used.push(D.sweeteners[1].src);if(m.syr)used.push(D.sweeteners[2].src);
+ var seen={};used.forEach(function(u,i){var k=u.label+u.url;if(seen[k])return;seen[k]=1;if(Object.keys(seen).length>1)note.append('; ');note.append(a(u.label,u.url))});note.append('.')
+}
+function renderSrcs(){var ul=$('srcs'),seen={};
+ function add(label,url,what){if(seen[url])return;seen[url]=1;var li=el('li');li.append(a(label,url),' — '+what);ul.append(li)}
+ D.limits.forEach(function(l){add(l.src+': '+(l.id==='fda'?'how much caffeine is too much':'caffeine in pregnancy'),l.url,l.mg+' mg limit')});
+ add('Mayo Clinic: caffeine content for coffee, tea, soda and more','https://www.mayoclinic.org/healthy-lifestyle/nutrition-and-healthy-eating/in-depth/caffeine/art-20049372','typical brewed tea, coffee, and energy drink per 8 fl oz');
+ D.drinks.forEach(function(d){if(d.brand!=='Typical')add(d.src.label+': '+d.name,d.src.url,d.brand+' product page')});
+ var c=D.drinks.find(function(d){return d.id==='cel'});add(c.src2.label,c.src2.url,'zero-sugar statement');
+ D.milks.forEach(function(x){if(x.src)add(x.src.label,x.src.url,x.name)});
+ D.sweeteners.forEach(function(x){add(x.src.label,x.src.url,x.name)})
+}
+fetch('data.json').then(function(r){return r.json()}).then(function(j){
+ D=j;
+ D.limits.forEach(function(l){var o=el('option',null,l.label);o.value=l.id;$('limit').append(o)});
+ var cats=$('cats');CATS.forEach(function(c){var b=el('button','chip',c[1]);b.type='button';b.setAttribute('aria-pressed',String(c[0]===state.cat));b.addEventListener('click',function(){state.cat=c[0];[].forEach.call(cats.children,function(x,i){x.setAttribute('aria-pressed',String(CATS[i][0]===state.cat))});renderList()});cats.append(b)});
+ D.bases.forEach(function(b){var o=el('option',null,b.name);o.value=b.id;$('base').append(o)});$('base').value='black';
+ D.milks.forEach(function(m){var o=el('option',null,m.name);o.value=m.id;$('milk').append(o)});
+ $('limit').addEventListener('change',loadLimit);
+ $('sort').addEventListener('change',function(){state.sort=this.value;renderList()});
+ $('basis').addEventListener('change',function(){state.basis=this.value;renderList()});
+ $('view').addEventListener('click',function(){state.table=!state.table;this.setAttribute('aria-pressed',String(state.table));this.textContent=state.table?'View as bars':'View as a table';renderList()});
+ ['base','size','milk','milkoz','sugar','honey','syrup','had'].forEach(function(i){$(i).addEventListener('input',renderMix)});
+ renderSrcs();loadLimit();
+}).catch(function(e){var p=el('p',null,'Could not load the data file.');document.querySelector('main .wrap').append(p)});
+})();
+</script>
+</body>
+</html>
