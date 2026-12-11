@@ -28,6 +28,10 @@ input[type=range]{width:100%;accent-color:var(--pine)}
 .cat-tea{--c:var(--tea)}.cat-coffee{--c:var(--coffee)}.cat-energy{--c:var(--energy)}
 :root{--tea:#2f5750;--coffee:#4f1a2b;--energy:#685d79}
 @media (prefers-color-scheme:dark){:root{--tea:#8fc0a5;--coffee:#fcbb6d;--energy:#d8737f}}
+.ico{width:1.6rem;height:1.6rem;flex:none;color:var(--c);vertical-align:-.3rem;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.nm{display:flex;gap:.5rem;align-items:flex-start}.nm .ico{margin-top:.05rem}
+.chip .ico{color:inherit;width:1.1rem;height:1.1rem;vertical-align:-.2rem;margin-right:.3rem}
+.legend .ico{vertical-align:-.3rem;margin-right:.3rem}
 .swatch{display:inline-block;width:.8rem;height:.8rem;border-radius:3px;background:var(--c);margin-right:.35rem;vertical-align:-.05rem}
 .legend{display:flex;gap:1rem;flex-wrap:wrap;font-size:.9rem;color:var(--muted);margin:.8rem 0 0}
 .tbl{width:100%;border-collapse:collapse;font-size:.95rem;margin-top:1.2rem}
@@ -96,7 +100,7 @@ input[type=range]{width:100%;accent-color:var(--pine)}
     <ul class="rows" id="list"></ul>
     <div class="scroll" id="tablewrap" hidden></div>
     <p class="fine" style="margin-top:1rem"><strong>Why is coffee-shop coffee so much stronger?</strong> Per 8 fl oz it lists about 160 to 195 mg, against 96 mg for a typical cup. Coffee caffeine depends mostly on how much ground coffee goes into each cup of water, and shops tend to brew stronger than the home average. The 96 mg figure is also an average of many brews, and real cups range widely.</p>
-    <p class="legend"><span class="cat-tea"><i class="swatch"></i>Tea</span><span class="cat-coffee"><i class="swatch"></i>Coffee</span><span class="cat-energy"><i class="swatch"></i>Energy drink</span></p>
+    <p class="legend" id="legend"></p>
   </div>
 </section>
 
@@ -148,6 +152,8 @@ function sorted(){var r=D.drinks.filter(function(d){return state.cat==='all'||d.
  if(state.sort==='caf')r.sort(function(x,y){return y.caf*s(y)-x.caf*s(x)});
  else if(state.sort==='cafLow')r.sort(function(x,y){return x.caf*s(x)-y.caf*s(y)});
  else r.sort(function(x,y){return x.name.localeCompare(y.name)});return r}
+var ICO={tea:'<path d="M5 19C5 10 10 5 20 4c0 10-5 15-14 15z"/><path d="M5 19 14 10"/>',coffee:'<path d="M4 10h12v5a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4z"/><path d="M16 11.5h1.5a2.5 2.5 0 0 1 0 5H16"/><path d="M8 3c-1 1.5 1 2.500 0 4M12 3c-1 1.500 1 2.500 0 4"/>',energy:'<path d="M13 2 5 14h6l-1 8 8-12h-6z"/>'};
+function icon(c){var n=document.createElementNS('http://www.w3.org/2000/svg','svg');n.setAttribute('viewBox','0 0 24 24');n.setAttribute('class','ico');n.setAttribute('aria-hidden','true');n.innerHTML=ICO[c]||'';return n}
 function label(d){return d.cat==='energy'&&d.brand!=='Typical'&&d.name.indexOf(d.brand)!==0?d.brand+' '+d.name:d.name}
 function nut(d){var k=8/d.oz,p=[];if(d.kcal!=null)p.push(fmt(d.kcal*k,1)+' kcal');if(d.sugar!=null)p.push(fmt(d.sugar*k,1)+' g sugar');return p.join(', ')}
 function srcLinks(d){var f=document.createDocumentFragment();f.append(a(d.src.label,d.src.url));if(d.src2){f.append(', ',a(d.src2.label,d.src2.url))}return f}
@@ -165,7 +171,7 @@ function renderList(){
  ul.hidden=false;tw.hidden=true;
  rows.forEach(function(d){var k=8/d.oz,lo=d.caf*k,hi=d.cafHigh?d.cafHigh*k:null;
   var li=el('li','row cat-'+d.cat),left=el('div');
-  left.append(el('div','nm',label(d)));
+  var nm=el('div','nm');nm.append(icon(d.cat),el('span',null,label(d)));left.append(nm);
   var m=el('div','meta'),nn=nut(d);m.append((d.cat==='energy'?'energy drink':d.cat)+' \u00b7 '+(nn?nn+' \u00b7 ':'')+listed(d)+' \u00b7 ');m.append(srcLinks(d));left.append(m);
   var right=el('div'),tr=el('div','track'),f=el('div','fill');f.style.width=Math.min(100,lo/mx*100)+'%';tr.append(f);
   if(hi){var g=el('div','ghost');g.style.left=Math.min(100,lo/mx*100)+'%';g.style.width=Math.max(0,Math.min(100,hi/mx*100)-Math.min(100,lo/mx*100))+'%';tr.append(g)}
@@ -215,7 +221,7 @@ function renderSrcs(){var ul=$('srcs'),seen={};
 fetch('data.json').then(function(r){return r.json()}).then(function(j){
  D=j;
  D.limits.forEach(function(l){var o=el('option',null,l.label);o.value=l.id;$('limit').append(o)});
- var cats=$('cats');CATS.forEach(function(c){var b=el('button','chip',c[1]);b.type='button';b.setAttribute('aria-pressed',String(c[0]===state.cat));b.addEventListener('click',function(){state.cat=c[0];[].forEach.call(cats.children,function(x,i){x.setAttribute('aria-pressed',String(CATS[i][0]===state.cat))});renderList()});cats.append(b)});
+ var cats=$('cats');CATS.forEach(function(c){var b=el('button','chip');if(c[0]!=='all'){b.append(icon(c[0]));b.classList.add('cat-'+c[0])}b.append(c[1]);b.type='button';b.setAttribute('aria-pressed',String(c[0]===state.cat));b.addEventListener('click',function(){state.cat=c[0];[].forEach.call(cats.children,function(x,i){x.setAttribute('aria-pressed',String(CATS[i][0]===state.cat))});renderList()});cats.append(b)});
  D.bases.forEach(function(b){var o=el('option',null,b.name);o.value=b.id;$('base').append(o)});$('base').value='black';
  D.milks.forEach(function(m){var o=el('option',null,m.name);o.value=m.id;$('milk').append(o)});
  $('limit').addEventListener('change',loadLimit);
@@ -223,6 +229,7 @@ fetch('data.json').then(function(r){return r.json()}).then(function(j){
  
  $('view').addEventListener('click',function(){state.table=!state.table;this.setAttribute('aria-pressed',String(state.table));this.textContent=state.table?'View as bars':'View as a table';renderList()});
  ['base','size','milk','milkoz','sugar','honey','syrup','had'].forEach(function(i){$(i).addEventListener('input',renderMix)});
+ var lg=$('legend');[['tea','Tea'],['coffee','Coffee'],['energy','Energy drink']].forEach(function(c){var sp=el('span','cat-'+c[0]);sp.append(icon(c[0]),c[1]);lg.append(sp)});
  renderSrcs();loadLimit();
 }).catch(function(e){var p=el('p',null,'Could not load the data file.');document.querySelector('main .wrap').append(p)});
 })();
