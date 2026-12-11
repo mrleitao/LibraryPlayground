@@ -85,18 +85,17 @@ input[type=range]{width:100%;accent-color:var(--pine)}
 <section class="band" aria-labelledby="ex-h">
   <div class="wrap">
     <h2 id="ex-h">Compare drinks</h2>
-    <p class="band-sub">Bars show caffeine per serving against your daily limit. Striped bars mean the source lists a range.</p>
+    <p class="band-sub">Every bar is one 8 fl oz cup, shown against your daily limit. Striped bars mean the source lists a range.</p>
     <div class="tools">
       <div style="grid-column:1/-1"><span class="lbl" id="catlbl">Show</span>
         <div class="chips" role="group" aria-labelledby="catlbl" id="cats"></div></div>
       <div><label for="sort">Sort by</label>
         <select id="sort"><option value="caf">Most caffeine first</option><option value="cafLow">Least caffeine first</option><option value="name">Name</option></select></div>
-      <div><label for="basis">Measure</label>
-        <select id="basis"><option value="serving">Per serving as listed</option><option value="per8">Per 8 fl oz, to compare fairly</option></select></div>
     </div>
     <div class="btnrow" style="margin-top:1rem"><button class="chip" id="view" aria-pressed="false">View as a table</button></div>
     <ul class="rows" id="list"></ul>
     <div class="scroll" id="tablewrap" hidden></div>
+    <p class="fine" style="margin-top:1rem"><strong>Why is coffee-shop coffee so much stronger?</strong> Per 8 fl oz it lists about 160 to 195 mg, against 96 mg for a typical cup. Coffee caffeine depends mostly on how much ground coffee goes into each cup of water, and shops tend to brew stronger than the home average. The 96 mg figure is also an average of many brews, and real cups range widely.</p>
     <p class="legend"><span class="cat-tea"><i class="swatch"></i>Tea</span><span class="cat-coffee"><i class="swatch"></i>Coffee</span><span class="cat-energy"><i class="swatch"></i>Energy drink</span></p>
   </div>
 </section>
@@ -108,7 +107,7 @@ input[type=range]{width:100%;accent-color:var(--pine)}
     <div class="mixer">
       <div>
         <div class="ctl"><label for="base">Base</label><select id="base"></select></div>
-        <div class="ctl"><label for="size">Cup size <output id="sizeo"></output></label><input id="size" type="range" min="6" max="32" step="2" value="16"></div>
+        <div class="ctl"><label for="size">Cup size <output id="sizeo"></output></label><input id="size" type="range" min="4" max="32" step="2" value="8"></div>
         <div class="ctl"><label for="milk">Milk</label><select id="milk"></select></div>
         <div class="ctl"><label for="milkoz">Milk amount <output id="milkozo"></output></label><input id="milkoz" type="range" min="0" max="16" step="1" value="0"></div>
         <div class="ctl"><label for="sugar">Sugar, teaspoons <output id="sugaro"></output></label><input id="sugar" type="range" min="0" max="8" step="1" value="0"></div>
@@ -142,35 +141,36 @@ var CATS=[['all','All'],['tea','Tea'],['coffee','Coffee'],['energy','Energy drin
 function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
 function a(label,url){var l=el('a',null,label);l.href=url;l.rel='noopener';return l}
 function fmt(n,d){return n==null?'—':(Math.round(n*(d?10:1))/(d?10:1)).toString()}
-function scaleVal(d){return state.basis==='per8'?8/d.oz:1}
+function scaleVal(d){return 8/d.oz}
 function loadLimit(){var l=D.limits.find(function(x){return x.id===$('limit').value});state.limit=l.mg;var n=$('limitnote');n.textContent='';n.append('Source: ',a(l.src,l.url),'.');renderList();renderMix()}
 function sorted(){var r=D.drinks.filter(function(d){return state.cat==='all'||d.cat===state.cat});
  var s=scaleVal;
  if(state.sort==='caf')r.sort(function(x,y){return y.caf*s(y)-x.caf*s(x)});
  else if(state.sort==='cafLow')r.sort(function(x,y){return x.caf*s(x)-y.caf*s(y)});
  else r.sort(function(x,y){return x.name.localeCompare(y.name)});return r}
-function label(d){return (d.brand==='Typical'||d.name.indexOf(d.brand)===0)?d.name:d.brand+' '+d.name}
-function nut(d){var p=[];if(d.kcal!=null)p.push(d.kcal+' kcal');if(d.sugar!=null)p.push(d.sugar+' g sugar');return p.join(', ')}
+function label(d){return d.cat==='energy'&&d.brand!=='Typical'&&d.name.indexOf(d.brand)!==0?d.brand+' '+d.name:d.name}
+function nut(d){var k=8/d.oz,p=[];if(d.kcal!=null)p.push(fmt(d.kcal*k,1)+' kcal');if(d.sugar!=null)p.push(fmt(d.sugar*k,1)+' g sugar');return p.join(', ')}
 function srcLinks(d){var f=document.createDocumentFragment();f.append(a(d.src.label,d.src.url));if(d.src2){f.append(', ',a(d.src2.label,d.src2.url))}return f}
 function renderList(){
  var rows=sorted(),ul=$('list'),tw=$('tablewrap');ul.textContent='';tw.textContent='';
- var per8=state.basis==='per8',mx=per8?Math.max.apply(null,rows.map(function(d){return (d.cafHigh||d.caf)*8/d.oz})):state.limit;
+ var mx=state.limit;
+ function listed(d){return d.oz===8?'listed per 8 fl oz':'source lists '+d.serving.replace(/^Grande, /,'').replace(/ can$/,'')+', scaled to 8 fl oz'}
  if(state.table){ul.hidden=true;tw.hidden=false;
-  var t=el('table','tbl'),cap=el('caption','visually-hidden','Caffeine and nutrition by drink');t.append(cap);
-  var h=el('thead'),hr=el('tr');['Drink','Type','Serving','Caffeine (mg)','Per 8 fl oz (mg)','Calories','Sugar (g)','Source'].forEach(function(x){hr.append(el('th',null,x))});h.append(hr);t.append(h);
-  var b=el('tbody');rows.forEach(function(d){var r=el('tr');
-   var cf=d.cafHigh?d.caf+'–'+d.cafHigh:String(d.caf);var p8=d.cafHigh?fmt(d.caf*8/d.oz)+'–'+fmt(d.cafHigh*8/d.oz):fmt(d.caf*8/d.oz);
-   [label(d),d.cat,d.serving,cf,p8,fmt(d.kcal),fmt(d.sugar)].forEach(function(x,i){r.append(el('td',i>=3?'n':null,x))});
+  var t=el('table','tbl'),cap=el('caption','visually-hidden','Caffeine and nutrition per 8 fl oz, by drink');t.append(cap);
+  var h=el('thead'),hr=el('tr');['Drink','Type','Caffeine (mg)','Calories','Sugar (g)','Source serving','Source'].forEach(function(x){hr.append(el('th',null,x))});h.append(hr);t.append(h);
+  var b=el('tbody');rows.forEach(function(d){var r=el('tr'),k=8/d.oz;
+   var cf=d.cafHigh?fmt(d.caf*k)+'\u2013'+fmt(d.cafHigh*k):fmt(d.caf*k);
+   [label(d),d.cat,cf,fmt(d.kcal==null?null:d.kcal*k,1),fmt(d.sugar==null?null:d.sugar*k,1),d.oz+' fl oz'].forEach(function(x,i){r.append(el('td',i>=2&&i<5?'n':null,x))});
    var s=el('td');s.append(srcLinks(d));r.append(s);b.append(r)});t.append(b);tw.append(t);return}
  ul.hidden=false;tw.hidden=true;
- rows.forEach(function(d){var k=scaleVal(d),lo=d.caf*k,hi=d.cafHigh?d.cafHigh*k:null;
+ rows.forEach(function(d){var k=8/d.oz,lo=d.caf*k,hi=d.cafHigh?d.cafHigh*k:null;
   var li=el('li','row cat-'+d.cat),left=el('div');
   left.append(el('div','nm',label(d)));
-  var m=el('div','meta');m.append(d.serving+' · '+(d.cat==='energy'?'energy drink':d.cat)+' · '+nut(d)+' · ');m.append(srcLinks(d));left.append(m);
+  var m=el('div','meta'),nn=nut(d);m.append((d.cat==='energy'?'energy drink':d.cat)+' \u00b7 '+(nn?nn+' \u00b7 ':'')+listed(d)+' \u00b7 ');m.append(srcLinks(d));left.append(m);
   var right=el('div'),tr=el('div','track'),f=el('div','fill');f.style.width=Math.min(100,lo/mx*100)+'%';tr.append(f);
   if(hi){var g=el('div','ghost');g.style.left=Math.min(100,lo/mx*100)+'%';g.style.width=Math.max(0,Math.min(100,hi/mx*100)-Math.min(100,lo/mx*100))+'%';tr.append(g)}
-  var v=el('div','val');v.append(fmt(lo)+(hi?'–'+fmt(hi):'')+' mg');
-  if(!per8){var pc=el('small',null,'  ·  '+Math.round(lo/state.limit*100)+(hi?'–'+Math.round(hi/state.limit*100):'')+'% of your limit');v.append(pc)}else{v.append(el('small',null,'  ·  per 8 fl oz'))}
+  var v=el('div','val');v.append(fmt(lo)+(hi?'\u2013'+fmt(hi):'')+' mg');
+  v.append(el('small',null,'  \u00b7  '+Math.round(lo/state.limit*100)+(hi?'\u2013'+Math.round(hi/state.limit*100):'')+'% of your daily limit'));
   right.append(tr,v);li.append(left,right);ul.append(li)})
 }
 function mix(){
@@ -220,7 +220,7 @@ fetch('data.json').then(function(r){return r.json()}).then(function(j){
  D.milks.forEach(function(m){var o=el('option',null,m.name);o.value=m.id;$('milk').append(o)});
  $('limit').addEventListener('change',loadLimit);
  $('sort').addEventListener('change',function(){state.sort=this.value;renderList()});
- $('basis').addEventListener('change',function(){state.basis=this.value;renderList()});
+ 
  $('view').addEventListener('click',function(){state.table=!state.table;this.setAttribute('aria-pressed',String(state.table));this.textContent=state.table?'View as bars':'View as a table';renderList()});
  ['base','size','milk','milkoz','sugar','honey','syrup','had'].forEach(function(i){$(i).addEventListener('input',renderMix)});
  renderSrcs();loadLimit();
