@@ -9,42 +9,49 @@
 <link rel="stylesheet" href="../../styles.css">
 </head>
 <body>
-<header class="hero">
-  <div class="wrap">
-    <nav class="back"><a href="../../">Library Playground</a></nav>
-    <h1>The infinite library</h1>
-    <p class="lede">An endless aisle of shelves that you keep walking down. This is the first page I am using to test the playground.</p>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="stripe" aria-hidden="true"></div>
+  <div class="wrap bar">
+    <a class="mark" href="../../">Library Playground</a>
+    <nav aria-label="Main"><ul><li><a href="../../">Home</a></li><li><a href="../../pages/library/" aria-current="page">The infinite library</a></li></ul></nav>
   </div>
 </header>
-<div class="strip" aria-hidden="true"></div>
-<div class="wrap">
-  <main class="split">
-    <div>
-      <h2>What you are looking at</h2>
-      <p>A drawn library aisle moves toward you. Distant shelves grow, pass the edges of the frame, and are replaced by new ones behind them, so the aisle never ends. Books, shelf lips, and ceiling lights all move in the same perspective.</p>
-      <h2>How it is made</h2>
-      <ul class="notes">
-        <li>One self-contained file of SVG and a small script. No images, fonts, or outside libraries.</li>
-        <li>Ten shelf bays stay in the scene at a time, so it uses a fixed amount of memory.</li>
-        <li>It follows your light or dark setting, and starts paused if you have asked your device to reduce motion.</li>
-        <li>On phones it draws about 30 frames a second to save battery.</li>
-      </ul>
-      <h2>Status</h2>
-      <p>A first version. I have not yet checked how it performs on a range of devices, and the books do not yet slide on and off the shelves.</p>
+<main id="main">
+  <div class="wrap">
+    <div class="page-head">
+      <p class="kicker">Animation</p>
+      <h1>The infinite library</h1>
+      <p class="lede">An endless aisle of shelves that you keep walking down. This is the first page I am using to test the playground.</p>
     </div>
-    <div>
-      <div class="banner">
-        <iframe id="library" src="infinite-library.html?embed=1&amp;theme=auto" title="An animated, endless library aisle" loading="lazy"></iframe>
+    <div class="section split">
+      <div>
+        <h2>What you are looking at</h2>
+        <p>A drawn library aisle moves toward you. Distant shelves grow, pass the edges of the frame, and are replaced by new ones behind them, so the aisle never ends. Books, shelf lips, and ceiling lights all move in the same perspective.</p>
+        <h2>How it is made</h2>
+        <ul class="notes">
+          <li>One self-contained file of SVG and a small script. No images, fonts, or outside libraries.</li>
+          <li>Ten shelf bays stay in the scene at a time, so it uses a fixed amount of memory.</li>
+          <li>It follows your light or dark setting, and starts paused if you have asked your device to reduce motion.</li>
+          <li>On phones it draws about 30 frames a second to save battery.</li>
+        </ul>
+        <h2>Status</h2>
+        <p>A first version. I have not yet checked how it performs on a range of devices, and the books do not yet slide on and off the shelves.</p>
       </div>
-      <div class="btns">
-        <button type="button" id="pause" aria-pressed="false">Pause animation</button>
-        <button type="button" id="restart">Restart</button>
+      <div>
+        <div class="banner">
+          <iframe id="library" src="infinite-library.html?embed=1&amp;theme=auto" title="An animated, endless library aisle" loading="lazy"></iframe>
+        </div>
+        <div class="btns">
+          <button type="button" id="pause" aria-pressed="false">Pause animation</button>
+          <button type="button" id="restart">Restart</button>
+        </div>
       </div>
     </div>
-  </main>
-</div>
-<footer>
-  <div class="wrap">Library Playground. Draft pages, not linked from my main website.</div>
+  </div>
+</main>
+<footer class="site-footer">
+  <div class="wrap"><p>Library Playground. Draft pages and experiments, not linked from my main website. <a href="https://github.com/mrleitao/LibraryPlayground">Source</a>.</p></div>
 </footer>
 <script>
 (function(){

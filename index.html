@@ -9,24 +9,41 @@
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-<header class="hero">
-  <div class="wrap">
-    <h1>Library Playground</h1>
-    <p class="lede">A place where I keep data and blogs that are fun to see but not ready for, or built for, my main website.</p>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="stripe" aria-hidden="true"></div>
+  <div class="wrap bar">
+    <a class="mark" href="./">Library Playground</a>
+    <nav aria-label="Main"><ul><li><a href="./" aria-current="page">Home</a></li><li><a href="pages/library/">The infinite library</a></li></ul></nav>
   </div>
 </header>
-<div class="strip" aria-hidden="true"></div>
-<section class="band">
+<main id="main">
   <div class="wrap">
-    <h2>Pages</h2>
-    <ul class="grid" id="pages">
-      <li><a class="card" href="pages/library/"><strong>The infinite library</strong><span>An animated walk down an endless aisle of shelves.</span></a></li>
-      <li><a class="card" href="pages/template/"><strong>Page template</strong><span>Copy this folder to start a new page.</span></a></li>
-    </ul>
+    <div class="page-head">
+      <p class="kicker">Drafts and experiments</p>
+      <h1>Library Playground</h1>
+      <p class="lede">A place where I keep data and blogs that are fun to see but not ready for, or built for, my main website.</p>
+      <div class="cta"><a class="btn primary" href="pages/library/">Open the infinite library</a></div>
+    </div>
   </div>
-</section>
-<div class="wrap">
-  <footer><div class="wrap">Library Playground. Work in progress. <a href="https://github.com/mrleitao/LibraryPlayground">Source</a>.</div></footer>
-</div>
+  <section class="band" aria-labelledby="pages-h">
+    <div class="wrap">
+      <h2 id="pages-h">Pages</h2>
+      <ul class="cards">
+        <li><a href="pages/library/"><span class="t">The infinite library</span><span class="d">An animated walk down an endless aisle of shelves.</span></a></li>
+        <li><a href="pages/template/"><span class="t">Page template</span><span class="d">Copy this folder to start a new page.</span></a></li>
+      </ul>
+    </div>
+  </section>
+  <div class="wrap">
+    <section class="section" aria-labelledby="how-h">
+      <h2 id="how-h">How it works</h2>
+      <p class="lede">Plain HTML and CSS, with no build step. To add a page, copy <code>pages/template/</code> to <code>pages/your-name/</code>, edit it, and add a card to the list above. Every page is marked <code>noindex</code> so search engines skip it.</p>
+    </section>
+  </div>
+</main>
+<footer class="site-footer">
+  <div class="wrap"><p>Library Playground. Draft pages and experiments, not linked from my main website. <a href="https://github.com/mrleitao/LibraryPlayground">Source</a>.</p></div>
+</footer>
 </body>
 </html>
